@@ -9,3 +9,9 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+
+seguridad:
+  jwt:
+    secreto: ${JWT_SECRETO}
+    emisor: cuentas-claras-api
+    duracion-acceso: 15m

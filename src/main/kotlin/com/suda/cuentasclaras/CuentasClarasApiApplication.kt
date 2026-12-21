@@ -1,9 +1,11 @@
 package com.suda.cuentasclaras
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan
 import org.springframework.boot.runApplication
 
 @SpringBootApplication
+@ConfigurationPropertiesScan
 class CuentasClarasApiApplication
 
 fun main(args: Array<String>) {

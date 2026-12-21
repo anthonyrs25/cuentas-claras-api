@@ -20,7 +20,7 @@ class ConfiguracionSeguridad {
             .csrf { it.disable() }
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
             .authorizeHttpRequests {
-                it.requestMatchers(HttpMethod.POST, "/api/auth/registro").permitAll()
+                it.requestMatchers(HttpMethod.POST, "/api/auth/registro", "/api/auth/inicio-sesion").permitAll()
                     .anyRequest().authenticated()
             }
         return http.build()
