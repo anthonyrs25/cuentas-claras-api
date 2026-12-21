@@ -15,3 +15,4 @@ seguridad:
     secreto: ${JWT_SECRETO}
     emisor: cuentas-claras-api
     duracion-acceso: 15m
+    duracion-refresco: 7d

@@ -5,10 +5,12 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.http.converter.HttpMessageNotReadableException
 import org.springframework.security.access.AccessDeniedException
+import org.springframework.security.core.AuthenticationException
 import org.springframework.web.ErrorResponse
 import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
 
 @RestControllerAdvice
 class ManejadorGlobalErrores {
@@ -31,6 +33,16 @@ class ManejadorGlobalErrores {
     fun manejarCuerpoIlegible(ex: HttpMessageNotReadableException): ResponseEntity<ErrorRespuesta> =
         ResponseEntity.badRequest()
             .body(ErrorRespuesta("CUERPO_INVALIDO", "El cuerpo de la solicitud no tiene un formato válido"))
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException::class)
+    fun manejarParametroInvalido(ex: MethodArgumentTypeMismatchException): ResponseEntity<ErrorRespuesta> =
+        ResponseEntity.badRequest()
+            .body(ErrorRespuesta("PARAMETRO_INVALIDO", "El parámetro '${ex.name}' no tiene un formato válido"))
+
+    @ExceptionHandler(AuthenticationException::class)
+    fun manejarNoAutenticado(ex: AuthenticationException): ResponseEntity<ErrorRespuesta> =
+        ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+            .body(ErrorRespuesta("NO_AUTENTICADO", "Debes iniciar sesión o tu sesión ha expirado"))
 
     @ExceptionHandler(AccessDeniedException::class)
     fun manejarAccesoDenegado(ex: AccessDeniedException): ResponseEntity<ErrorRespuesta> =

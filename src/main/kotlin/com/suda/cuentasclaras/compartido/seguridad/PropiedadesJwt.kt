@@ -8,6 +8,7 @@ data class PropiedadesJwt(
     val secreto: String,
     val emisor: String,
     val duracionAcceso: Duration,
+    val duracionRefresco: Duration,
 ) {
     init {
         require(secreto.toByteArray().size >= 32) { "JWT_SECRETO debe tener al menos 32 caracteres" }
